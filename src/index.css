@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Bangsa Blue Palette (Synchronized with Logo) ── */
+  --color-primary:       #1d76ff; /* Vibrant Blue from the 'B' */
+  --color-primary-dark:  #0a2d5e; /* Navy from 'BANGSA' */
+  --color-accent-blue:   #00c2ff; /* Cyan from 'TECH' and '</>' */
+  
+  --color-brand-bg:      #040b16; /* Deepest Navy Background */
+  --color-brand-card:    #0b1a31; /* Subtle Dark Blue Card */
+  --color-brand-charcoal:#94a3b8; /* Slate-400 for readable text */
+  --color-brand-dark:    #ffffff; /* White for headings */
+
+  --color-muted:         #1e293b; /* Slate-800 for borders */
+  --color-glow-blue:     rgba(29, 118, 255, 0.4);
+  --color-glow-cyan:     rgba(0, 194, 255, 0.4);
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── Keyframes & Animations ── */
+  --animate-float:      float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 4s ease-in-out infinite;
+  --animate-blob:       blob 10s infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-15px); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 15px var(--color-glow-cyan)); }
+    50%      { opacity: 1;   filter: drop-shadow(0 0 25px var(--color-glow-cyan)); }
+  }
+
+  @keyframes blob {
+    0%   { transform: translate(0px, 0px) scale(1); }
+    33%  { transform: translate(40px, -60px) scale(1.1); }
+    66%  { transform: translate(-30px, 30px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+}
+
+/* ── Base ── */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-brand-bg text-brand-charcoal antialiased;
+    font-family: var(--font-sans);
+    line-height: 1.7;
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-brand-dark);
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-white;
+  }
+}
+
+/* ── Utilities ── */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-accent-blue;
+  }
+
+  .bg-glow-blue {
+    @apply bg-linear-to-br from-primary to-accent-blue shadow-[0_0_30px_rgba(29,118,255,0.3)];
+  }
+
+  .glass-card {
+    @apply bg-brand-card/30 backdrop-blur-2xl border border-white/5;
+  }
+
+  .bg-grid-pattern {
+    background-image: radial-gradient(circle, rgba(29, 118, 255, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .glow-blob {
+    @apply absolute rounded-full blur-[120px] opacity-20 pointer-events-none;
+  }
+}
