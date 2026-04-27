@@ -98,12 +98,11 @@ export const Navbar: React.FC = () => {
                   onClick={() => scrollTo(link.href)}
                   className="text-5xl font-black text-brand-charcoal hover:text-white text-left transition-colors flex items-center group relative"
                 >
-                  <span className="text-stroke-sm text-transparent group-hover:text-primary transition-all mr-4">0{i+1}</span>
                   {link.label}
                 </motion.button>
               ))}
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-                <Button className="w-full mt-12 py-6 text-lg" variant="glow" onClick={() => scrollTo('#contact')}>Start A Project</Button>
+                <Button className="w-full mt-12 py-6 text-lg" variant="glow" onClick={() => scrollTo('#contact')}>Contact Us</Button>
               </motion.div>
             </nav>
           </motion.div>

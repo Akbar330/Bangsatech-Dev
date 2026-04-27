@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '../../utils/cn';
 
 interface CardProps {
@@ -10,19 +9,14 @@ interface CardProps {
 }
 
 export const Card: React.FC<CardProps> = ({ className, children, withTopAccent = false, hoverLift = false }) => (
-  <motion.div 
-    whileHover={hoverLift ? { y: -8, scale: 1.01 } : {}}
-    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+  <div 
     className={cn(
-      'glass-card rounded-[2.5rem] transition-all duration-500 relative group overflow-hidden',
-      withTopAccent && 'before:absolute before:top-0 before:left-0 before:right-0 before:h-1.5 before:bg-linear-to-r before:from-primary before:to-accent-blue before:rounded-t-[2.5rem]',
-      hoverLift && 'cursor-pointer hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)] hover:border-white/20',
+      'bg-brand-card/40 backdrop-blur-xl border border-white/5 rounded-2xl transition-all duration-300 relative group overflow-hidden',
+      withTopAccent && 'before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-linear-to-r before:from-primary before:to-accent-blue before:rounded-t-2xl',
+      hoverLift && 'hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/5 hover:border-white/10 hover:bg-brand-card/60 cursor-pointer',
       className
     )}
   >
-    {/* Animated Gradient Glow Follower (Pseudo-Magnetic) */}
-    <div className="absolute inset-0 opacity-0 group-hover:opacity-20 pointer-events-none transition-opacity duration-700 bg-[radial-gradient(circle_at_var(--mouse-x,50%)_var(--mouse-y,50%),rgba(29,118,255,0.4)_0%,transparent_70%)]" />
-    
     <div className="relative z-10">{children}</div>
-  </motion.div>
+  </div>
 );
