@@ -45,7 +45,6 @@ export const FrameworkFlow: React.FC = () => {
 
       <div className="pl-3 md:pl-5 border-l border-white/10 ml-2 mt-4 space-y-6 md:space-y-8 relative">
         {STACK_TREE.map((section, sIdx) => {
-          const isLastSection = sIdx === STACK_TREE.length - 1;
           
           return (
             <div key={section.layer} className="relative">
